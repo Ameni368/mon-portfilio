@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio — Amani Halfaoui</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome (icônes) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    :root{
+      --rose-light: #f8d4e0;
+      --rose: #f48fb1;
+      --violet: #9c27b0;
+      --violet-dark: #6a1b9a;
+      --muted: #6b6b6b;
+      --card-radius: 14px;
+      --glass: rgba(255,255,255,0.7);
+      --transition: 300ms;
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    /* Global */
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg, #fff 0%, var(--rose-light) 60%);
+      color:#222;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* Header / Hero */
+    .hero{
+      background: linear-gradient(135deg, rgba(156,39,176,0.08), rgba(244,143,177,0.06));
+      border-radius: 18px;
+      padding: 2rem;
+      box-shadow: 0 6px 20px rgba(100,50,110,0.06);
+    }
+    .name {
+      color: var(--violet-dark);
+      font-weight:700;
+      font-size: clamp(1.6rem, 3.6vw, 2.6rem);
+    }
+    .tagline {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    .cta-btn{
+      background: linear-gradient(90deg,var(--rose),var(--violet));
+      color: white;
+      border: none;
+      border-radius: 999px;
+      padding: .6rem 1rem;
+      box-shadow: 0 6px 18px rgba(156,39,176,0.18);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .cta-btn:hover{ transform: translateY(-3px); box-shadow: 0 10px 30px rgba(156,39,176,0.22); }
+
+    /* Cards & sections */
+    section { padding: 3rem 0; }
+    .card-custom {
+      border-radius: var(--card-radius);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .card-custom:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(60,30,80,0.08); }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 1.5rem;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 12px;
+      top: 6px;
+      bottom: 6px;
+      width: 3px;
+      background: linear-gradient(180deg,var(--rose),var(--violet));
+      border-radius: 6px;
+      opacity: 0.9;
+    }
+    .timeline-item{
+      position: relative;
+      margin-bottom: 1.8rem;
+      padding-left: 1rem;
+    }
+    .timeline-item::before {
+      content: "";
+      position:absolute;
+      left: -6px;
+      top: 6px;
+      width: 14px;
+      height: 14px;
+      border-radius:50%;
+      background: white;
+      border: 4px solid var(--violet);
+    }
+
+    /* Projects gallery */
+    .project-card img{
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+      display:block;
+      width:100%;
+      height:160px;
+      object-fit:cover;
+    }
+    .project-card .card-body{
+      padding: .9rem;
+    }
+
+    /* Photos album */
+    .photo-thumb{
+      border-radius: 12px;
+      overflow:hidden;
+    }
+    .photo-thumb img{ width:100%; height:160px; object-fit:cover; display:block; }
+
+    /* Footer */
+    footer{
+      padding:2rem 0;
+      background: linear-gradient(180deg, rgba(156,39,176,0.04), transparent);
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+    }
+
+    /* small screens tweaks */
+    @media (max-width:576px){
+      .hero { text-align:center; }
+      .hero .btn-row { justify-content:center; }
+    }
+
+    /* Simple reveal animation helpers */
+    .reveal {
+      transform: translateY(12px);
+      opacity: 0;
+      transition: transform 500ms cubic-bezier(.2,.9,.25,1), opacity 500ms;
+    }
+    .reveal.show { transform: none; opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-light bg-transparent px-3">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-violet" href="#">Mon portfilio</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto gap-2">
+          <li class="nav-item"><a class="nav-link active" href="#profil">Profil</a></li>
+          <li class="nav-item"><a class="nav-link" href="#formation">Formation</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience">Expérience et proj tech</a></li>
+          <li class="nav-item"><a class="nav-link" href="#social">Projets sociaux</a></li>
+          <li class="nav-item"><a class="nav-link" href="#album">Album</a></li>
+          <li class="nav-item"><a class="nav-link btn btn-outline-secondary btn-sm ms-2" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="container mt-4">
+    <div class="hero d-flex align-items-center gap-4 flex-wrap">
+      <div class="d-flex align-items-center gap-3">
+        <div style="width:120px; height:120px; border-radius:18px; overflow:hidden; box-shadow:0 12px 28px rgba(156,39,176,0.12)">
+          <!-- Remplace this by your photo -->
+          <img src="ooooooowww.jpg" alt="Photo" style="width:100%; height:100%; object-fit:cover;">
+        </div>
+      </div>
+
+      <div class="flex-grow-1">
+        <div class="name">Halfaoui Amani</div>
+        <div class="tagline mb-2">Étudiante en Télécommunications • passionnée par l’IoT et les réseaux</div>
+        <p class="mb-2" style="color:var(--muted); max-width:720px">
+          Portfolio dynamique mettant en valeur mon parcours en télécommunications, mes projets IoT, mes compétences en réseaux et développement web. Conçu avec HTML, CSS, JavaScript et Bootstrap, il est entièrement responsive et personnalisé.
+        </p>
+        <div class="d-flex gap-2 btn-row">
+          <a class="cta-btn" href="#experience">Voir mes projets</a>
+          <a class="btn btn-outline-secondary" href="#contact">Me contacter</a>
+          <a class="btn btn-light" href="Black Modern Professional Resume.pdf" onclick="downloadCV()">Télécharger CV</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- PROFIL -->
+    <section id="profil">
+      <h2 class="mb-3">1. Profil</h2>
+      <div class="row g-3">
+        <div class="col-lg-8">
+          <div class="card card-custom p-3 reveal">
+            <h5>À propos de moi</h5>
+            <p style="color:var(--muted)">J’aime créer des solutions connectées et innovantes tout en développant mes compétences en programmation ,réseaux , intelligence artificielle et développement web.</p>
+            <ul class="list-unstyled mb-0" style="color:var(--muted)">
+              <li><strong>Âge:</strong> 22 ans</li>
+              <li><strong>Langues:</strong> Arabe, Français, Anglais, italien </li>
+                <li><strong>Projet actuel:</strong> Développement d’une application IoT connectée(PFE)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="card card-custom p-3 reveal">
+            <h6>Compétences clés</h6>
+            <div class="mb-2">
+              <small class="text-muted">Python</small>
+              <div class="progress" style="height:8px; border-radius:6px">
+                <div class="progress-bar" role="progressbar" style="width:90%; background:linear-gradient(90deg,var(--rose),var(--violet));"></div>
+              </div>
+            </div>
+            <div class="mb-2">
+              <small class="text-muted">Réseaux</small>
+              <div class="progress" style="height:8px; border-radius:6px">
+                <div class="progress-bar" role="progressbar" style="width:75%; background:linear-gradient(90deg,var(--rose),var(--violet));"></div>
+              </div>
+            </div>
+            <div>
+              <small class="text-muted">HTML/CSS/JS et Base de données</small>
+              <div class="progress" style="height:8px; border-radius:6px">
+                <div class="progress-bar" role="progressbar" style="width:70%; background:linear-gradient(90deg,var(--rose),var(--violet));"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMATION -->
+    <section id="formation">
+      <h2 class="mb-3">2. Formation & Diplômes</h2>
+      <div class="card p-3 card-custom reveal">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="timeline">
+              <div class="timeline-item">
+                <h6>ISITCOM — Licence (en cours)</h6>
+                <small class="text-muted">2026 — Présent</small>
+                <p class="mb-0" style="color:var(--muted)">Spécialité Télécommunications. Projets: mini-apps iot, site web.</p>
+              </div>
+
+<div class="timeline-item">
+  <h6><a href="bac-album.html" style="color:inherit; text-decoration:none;">Baccalauréat — Science Informatique</a></h6>
+  <small class="text-muted">2023</small>
+  <p class="mb-0" style="color:var(--muted)">Mention assez bien.</p>
+</div>
+
+            </div>
+          </div>
+
+          <div class="col-md-6 d-flex align-items-center">
+            <div>
+              <h6>Formations complémentaires</h6>
+<ul class="mb-0" style="color:var(--muted)">
+  <li><a href="certificate 2.png" target="_blank" style="color:var(--muted); text-decoration:none;">Certificat Python (Avancé) — 2025</a></li>
+  <li><a href="cetccn.jpg" target="_blank" style="color:var(--muted); text-decoration:none;">Certification CCNA (Cisco Network Fundamentals) — 2025</a></li>
+  <li><a href="certificate.png" target="_blank" style="color:var(--muted); text-decoration:none;">Formation Cybersécurité – Réseaux sécurisés — 2025</a></li>
+</ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <h2 class="mb-3">3. Expérience et Projets technique</h2>
+      <div class="row g-3">
+        <div class="col-md-6 reveal">
+          <div class="card card-custom p-3">
+            <h6><a href="amm.jpg" target="_blank" style="color:inherit; text-decoration:none;">Stage — Tunisie Télécom</a></h6>
+            <small class="text-muted">1 Juillet 2025 —31 Juillet 2025</small><br>
+            <p style="color:var(--muted)">-Réalision d'une application web (gestion de stagiaires)<br>
+                - Participation à l’installation de la fibre optique et des équipements réseau (OLT, DSLAM).<br> 
+- Réalisation de travaux de câblage réseau (cuivre et fibre optique). <br> 
+- Suivi des interventions de maintenance avec l’équipe technique.  <br>
+- Apprentissage du fonctionnement des infrastructures télécom en conditions réelles.</p>
+<a href="https://github.com/Ameni368/gestion-de-stagiaire.git"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+        <div class="col-md-6 reveal">
+          <div class="card card-custom p-3">
+            <h6>Projet tutoré</h6>
+            <small class="text-muted"><a href="https://github.com/Ameni368/car-rentall.git">février 2025</a> </small>
+            <p style="color:var(--muted)">Création d'une application web de location de voiture (HTML/CSS/JS) avec démonstration et présentation.</p>
+          </div>
+          <div class="card card-custom p-3">
+            <small class="text-muted"><a href="vivi.mp4">octobre 2025(en cours)</a> </small>
+            <p style="color:var(--muted)">
+                Ce projet consiste à développer un système de surveillance pour bébé basé sur l’IoT à l’aide d’un capteur de mouvement (PIR) connecté à un microcontrôleur ESP32.
+    Lorsqu’un mouvement est détecté, une notification est envoyée instantanément sur le téléphone des parents via internet pour les avertir que le bébé est éveillé.
+    L’application mobile permet ainsi de surveiller l’activité du bébé à distance, garantissant confort et sécurité.</p>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal examples for projects -->
+    <div class="modal fade" id="modalProject1" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Site Portfolio (Détails)</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <p>Ce projet montre la structure du portfolio : sections Profil, Formation, Expérience, Projets, Projets sociaux et Album photos. Technologies : HTML, CSS, Bootstrap, JS. Animations légères, responsive et accessible.</p>
+            <p><strong>Fonctionnalités :</strong> galerie, lightbox, timeline, modals, formulaire contact.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="modalProject2" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Application de tâches (Détails)</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <p>Application JS simple : ajouter/supprimer tâches, marquer comme faite, persistance via localStorage.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="modalProject3" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Mini blog statique (Détails)</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <p>Template d’articles, pagination front-end simple et mise en page adaptée mobile/desktop.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJETS SOCIAUX / ASSOCIATIFS -->
+    <section id="social">
+      <h2 class="mb-3">4. Projets sociaux / culturels / associatifs</h2>
+      <div class="card p-3 card-custom reveal">
+        <ul style="color:var(--muted)">
+          <li><strong>Club informatique universitaire</strong> — Atast et securinets</li>
+          <li><strong>Activités sportives</strong> — Pratique du taekwondo durant mon enfance, développant discipline, concentration et esprit sportif.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ALBUM PHOTOS -->
+    <section id="album">
+      <h2 class="mb-3">5. Album photos</h2>
+      <div class="row g-3">
+        <!-- photo thumbs -->
+        <div class="col-sm-6 col-md-3 reveal">
+          <div class="photo-thumb card card-custom">
+            <img src="11.jpg" alt="photo 1">
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3 reveal">
+          <div class="photo-thumb card card-custom" >
+            <img src="12.jpg" alt="photo 2">
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3 reveal">
+          <div class="photo-thumb card card-custom">
+            <img src="13.jpg" alt="photo 3">
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3 reveal">
+          <div class="photo-thumb card card-custom">
+            <img src="14.jpg" alt="photo 4">
+          </div>
+        </div>
+                <div class="col-sm-6 col-md-3 reveal">
+          <div class="photo-thumb card card-custom">
+            <img src="h1.jpg" alt="photo 4">
+          </div>
+        </div>
+
+                        <div class="col-sm-6 col-md-3 reveal">
+          <div class="photo-thumb card card-custom">
+            <img src="h2.jpg" alt="photo 4">
+          </div>
+        </div>
+
+                        <div class="col-sm-6 col-md-3 reveal">
+          <div class="photo-thumb card card-custom">
+            <img src="h3.jpg" alt="photo 4">
+          </div>
+        </div>
+
+                             <div class="col-sm-6 col-md-3 reveal">
+          <div class="photo-thumb card card-custom">
+            <img src="h4.jpg" alt="photo 4">
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Photo Modal (lightbox) -->
+    <div class="modal fade" id="photoModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+          <div class="modal-body p-0">
+            <img src="" alt="Agrandissement" id="photoModalImg" style="width:100%; height:80vh; object-fit:contain; background:#111;">
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Fermer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2 class="mb-3">Contact</h2>
+      <div class="row">
+        <div class="col-lg-6 reveal">
+          <div class="card card-custom p-3">
+            <h5>Me contacter</h5>
+            <p class="text-muted">Remplis le formulaire ci-dessous ou écris directement à <a href="mailto:ton.email@example.com">halfaouiamani@gmail.com</a></p>
+
+            <!-- Simple contact form (front-end only) -->
+            <form id="contactForm" onsubmit="submitContact(event)">
+              <div class="mb-2">
+                <label class="form-label">Nom</label>
+                <input type="text" id="name" class="form-control" required>
+              </div>
+              <div class="mb-2">
+                <label class="form-label">Email</label>
+                <input type="email" id="email" class="form-control" required>
+              </div>
+              <div class="mb-2">
+                <label class="form-label">Message</label>
+                <textarea id="message" rows="4" class="form-control" required></textarea>
+              </div>
+              <div>
+                <button class="cta-btn" type="submit">Envoyer</button>
+              </div>
+            </form>
+            <small id="contactNote" class="form-text text-muted mt-2"></small>
+          </div>
+        </div>
+
+        <div class="col-lg-6 reveal">
+          <div class="card card-custom p-3">
+            <h6>Réseaux</h6>
+            <p style="color:var(--muted)">
+              <i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/halfaoui-ameni-a23335322?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app " target="_blank">LinkedIn</a><br>
+              <i class="fab fa-github"></i> <a href="https://github.com/Ameni368/mon-cv.git" target="_blank">GitHub</a><br>
+              <i class="fab fa-youtube"></i> <a href="https://www.youtube.com/@HalfaouiAmani " target="_blank">YouTube</a>
+            </p>
+
+            <h6 class="mt-3">Localisation :</h6>
+            <p style="color:var(--muted)">sahloul-sousse</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="mt-4">
+    <div class="container text-center">
+      <div class="mb-2">
+        <strong>Amani Halfaoui</strong> — Portfolio
+      </div>
+      <small style="color:var(--muted)">© <span id="year"></span> Tous droits réservés • Conçu en HTML/CSS/JS + Bootstrap</small>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS bundle (Popper + Bootstrap) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Set year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+    
+    // Contact form handling (front-end only)
+    function submitContact(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      // Validate minimal
+      if(!name || !email || !message){
+        alert('Veuillez remplir tous les champs.');
+        return;
+      }
+
+      // Ici tu peux connecter une API (ex: Formspree, EmailJS) pour envoyer le message.
+      // Pour l'instant on affiche un message de succès.
+      document.getElementById('contactNote').textContent = 'Merci ! Ton message a été enregistré localement (ex: simulate).';
+      // clear form
+      e.target.reset();
+    }
+
+    // Photo lightbox: set image src from data-photo
+    document.querySelectorAll('[data-bs-target="#photoModal"]').forEach(el=>{
+      el.addEventListener('click', function(){
+        const src = this.getAttribute('data-photo') || this.querySelector('img').src;
+        document.getElementById('photoModalImg').src = src;
+      });
+    });
+
+    // Reveal on scroll using IntersectionObserver
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) entry.target.classList.add('show');
+      });
+    }, {threshold: 0.12});
+    reveals.forEach(r => io.observe(r));
+
+    // Smooth scrolling for nav anchors
+    document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+      anchor.addEventListener('click', function(e){
+        const href = this.getAttribute('href');
+        if(href.length > 1){
+          e.preventDefault();
+          const el = document.querySelector(href);
+          if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+  </script>
+</body>
+</html>
